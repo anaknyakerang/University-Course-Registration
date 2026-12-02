@@ -1,11 +1,14 @@
 #include "mahasiswa.h"
 
-// mahasiswa 
+// ========================================
+// DATA MAHASISWA
+// ========================================
 
+// Membuat list mahasiswa dalam kondisi kosong
 void createListMahasiswa(ListMahasiswa &L){
     L.first = nullptr;
 }
-
+//// Mengalokasikan atau membuat elemen mahasiswa baru
 adrMhs alokasiMahasiswa(string nim, string nama, string jurusan){
     adrMhs P = new ElmMhs;
     P->info.nim = nim;
@@ -16,6 +19,7 @@ adrMhs alokasiMahasiswa(string nim, string nama, string jurusan){
     return P;
 }
 
+// Mencari mahasiswa berdasarkan NIM
 adrMhs searchMahasiswa(ListMahasiswa L, string nim){
     adrMhs P = L.first;
     while (P != NULL) {
@@ -27,6 +31,7 @@ adrMhs searchMahasiswa(ListMahasiswa L, string nim){
     return NULL;
 }
 
+// Menambahkan mahasiswa ke bagian paling akhir list
 void insertLastMahasiswa(ListMahasiswa &L, adrMhs P){
     if (L.first == NULL) {
         L.first = P;
@@ -39,7 +44,7 @@ void insertLastMahasiswa(ListMahasiswa &L, adrMhs P){
     }
 }
 
-
+// Menampilkan seluruh data mahasiswa yang tersimpan
 void showAllMahasiswa(ListMahasiswa L){
     if (L.first == NULL) {
         cout << "Data mahasiswa masih kosong." << endl;
@@ -55,6 +60,9 @@ void showAllMahasiswa(ListMahasiswa L){
         P = P->next;
     }
 }
+
+// Menghapus mahasiswa berdasarkan NIM
+// Sebelum menghapus mahasiswa, seluruh mata kuliahnya dihapus
 void deleteMahasiswa(ListMahasiswa &L, string nim){
     adrMhs target = searchMahasiswa(L, nim);
     if (target == NULL) {
@@ -63,6 +71,7 @@ void deleteMahasiswa(ListMahasiswa &L, string nim){
     }
     deleteAllMatkul(target);
 
+    
     if (target == L.first) {
         L.first = target->next;
     } else {

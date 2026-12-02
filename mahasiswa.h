@@ -1,4 +1,4 @@
-#ifndef HEADER_H_INCLUDED
+#ifdef HEADER_H_INCLUDED
 #define HEADER_H_INCLUDED
 #include <string>
 
