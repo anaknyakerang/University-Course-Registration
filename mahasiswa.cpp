@@ -11,7 +11,7 @@ adrMhs alokasiMahasiswa(string nim, string nama, string jurusan){
     P->info.nim = nim;
     P->info.nama = nama;
     P->info.jurusan = jurusan;
-    P->nextMatkul = nullptr;
+    P->next = nullptr;
     P->firstMatkul = nullptr;
     return P;
 }
@@ -50,7 +50,7 @@ void showAllMahasiswa(ListMahasiswa L){
     while (P != NULL) {
         cout << no++ << ". NIM   : " << P->info.nim << endl;
         cout << "   Nama  : " << P->info.nama << endl;
-        cout << "   Prodi : " << P->info.prodi << endl;
+        cout << "   Jurusan : " << P->info.jurusan << endl;
         cout << "-----------------------------------" << endl;
         P = P->next;
     }
@@ -125,7 +125,7 @@ int countSKS(adrMhs p){
     return totalSKS;
 }
 
-/*
+
 adrMatkul findMatkulByKode(adrMhs p,string kode_mk){
     p = p->firstMatkul;
     while (p != NULL) {
@@ -159,7 +159,7 @@ void ShowMatkul(adrMhs p){
         }
     }
 }
-*/
+
 
 void deleteMatkulByKode(adrMhs p, string kode_mk){
     

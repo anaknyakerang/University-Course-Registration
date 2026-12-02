@@ -1,31 +1,34 @@
+
 #include "mahasiswa.h"
 #include "bst.h"
-#include <string>
+
 #include <iostream>
+#include <string>
+
 using namespace std;
 
-int main(){
-    ListMahasiswa L; 
-    adrBST root; 
+int main() {
+
+    ListMahasiswa L;
+    adrBST root;
 
     int pilih = -1;
     string nim, nama, jurusan;
-    string nama_mk, kode_mk, dosen_pengampu; 
+    string nama_mk, kode_mk, dosen_pengampu;
     string kelas, ruang, jadwal;
-    int sks; 
-
-    bool berhenti = false;
+    int sks;
 
     adrMhs p;
     adrMatkul q;
-    adrBST hasil; 
+    adrBST hasil;
 
-    createListMahasiswa(L); 
+    createListMahasiswa(L);
     root = createBST();
-    
-    while (pilih != 0 && !berhenti){
+
+    while (pilih != 0) {
+
         cout << "\n========================================\n";
-        cout << "   UNIVERSITY COURSE REGISTARATION SYSTEM\n";
+        cout << "   UNIVERSITY COURSE REGISTRATION SYSTEM\n";
         cout << "========================================\n";
         cout << "1. Tambah Mahasiswa\n";
         cout << "2. Tampilkan Semua Mahasiswa\n";
@@ -43,63 +46,247 @@ int main(){
 
         cout << endl;
 
-        if (pilih == 1){
+        // MENU 1: Tambah Mahasiswa
+        if (pilih == 1) {
+
             cout << "Masukkan NIM: ";
             cin >> nim;
 
-            if (searchMahasiswa(L, nim) == nullptr){
+            if (searchMahasiswa(L, nim) == nullptr) {
+
                 cout << "Masukkan Nama: ";
-                cin >> nama; 
+                cin >> nama;
 
                 cout << "Masukkan Jurusan: ";
                 cin >> jurusan;
 
-                adrMhs p = alokasiMahasiswa(nim, nama, jurusan);
+                p = alokasiMahasiswa(nim, nama, jurusan);
                 insertLastMahasiswa(L, p);
 
                 cout << "Mahasiswa berhasil ditambahkan." << endl;
+
             } else {
+
                 cout << "NIM sudah terdaftar." << endl;
             }
-        }else if (pilih == 2){
+
+        }
+
+        // MENU 2: Tampilkan Semua Mahasiswa
+        else if (pilih == 2) {
+
             cout << "===== DAFTAR MAHASISWA =====" << endl;
             showAllMahasiswa(L);
 
-        }else if (pilih == 3){
-        
-        } else if (pilih == 4){
+        }
 
-        } else if (pilih == 5){
-          
-        } else if (pilih == 6){
+        // MENU 3: Cari Mahasiswa
+        else if (pilih == 3) {
 
-        } else if (pilih == 7){
+            cout << "Masukkan NIM mahasiswa: ";
+            cin >> nim;
 
-        } else if (pilih == 8){
+            p = searchMahasiswa(L, nim);
 
-        } else if (pilih == 9){
+            if (p != nullptr) {
 
-        } else if (pilih == 10){
+                cout << "\nMahasiswa ditemukan!" << endl;
+                cout << "NIM     : " << p->info.nim << endl;
+                cout << "Nama    : " << p->info.nama << endl;
+                cout << "Jurusan : " << p->info.jurusan << endl;
 
-        } else 
-    
+            } else {
+
+                cout << "Mahasiswa tidak ditemukan." << endl;
+            }
+
+        }
+
+        // MENU 4: Tambah Mata Kuliah
+        else if (pilih == 4) {
+
+            cout << "Masukkan NIM mahasiswa: ";
+            cin >> nim;
+
+            p = searchMahasiswa(L, nim);
+
+            if (p != nullptr) {
+
+                cout << "Masukkan Nama Mata Kuliah: ";
+                cin >> nama_mk;
+
+                cout << "Masukkan Kode Mata Kuliah: ";
+                cin >> kode_mk;
+
+                hasil = searchBST(root, kode_mk);
+
+                if (hasil == nullptr) {
+
+                    cout << "Masukkan Dosen Pengampu: ";
+                    cin >> dosen_pengampu;
+
+                    cout << "Masukkan Kelas: ";
+                    cin >> kelas;
+
+                    cout << "Masukkan Ruang: ";
+                    cin >> ruang;
+
+                    cout << "Masukkan Jadwal: ";
+                    cin >> jadwal;
+
+                    cout << "Masukkan SKS: ";
+                    cin >> sks;
+
+                    MataKuliah data;
+
+                    data.nama_mk = nama_mk;
+                    data.kode_mk = kode_mk;
+                    data.dosen_pengampu = dosen_pengampu;
+                    data.kelas = kelas;
+                    data.ruang = ruang;
+                    data.jadwal = jadwal;
+                    data.sks = sks;
+
+                    root = insertBST(root, data);
+
+                    q = addElmMatakuliah(
+                        nama_mk,
+                        kode_mk,
+                        dosen_pengampu,
+                        kelas,
+                        ruang,
+                        jadwal,
+                        sks
+                    );
+
+                    addMatkul(p, q);
+
+                    cout << "Mata kuliah berhasil ditambahkan." << endl;
+
+                } else {
+
+                    cout << "Kode mata kuliah sudah terdaftar." << endl;
+                }
+
+            } else {
+
+                cout << "Mahasiswa tidak ditemukan." << endl;
+            }
+
+        }
+
+        // MENU 5: Hapus Mata Kuliah
+        else if (pilih == 5) {
+
+            cout << "Masukkan NIM mahasiswa: ";
+            cin >> nim;
+
+            p = searchMahasiswa(L, nim);
+
+            if (p != nullptr) {
+
+                cout << "Masukkan Kode Mata Kuliah: ";
+                cin >> kode_mk;
+
+                deleteMatkulByKode(p, kode_mk);
+
+            } else {
+
+                cout << "Mahasiswa tidak ditemukan." << endl;
+            }
+
+        }
+
+        // MENU 6: Tampilkan Mata Kuliah Mahasiswa
+        else if (pilih == 6) {
+
+            cout << "Masukkan NIM mahasiswa: ";
+            cin >> nim;
+
+            p = searchMahasiswa(L, nim);
+
+            if (p != nullptr) {
+
+                showMatkul(p);
+
+            } else {
+
+                cout << "Mahasiswa tidak ditemukan." << endl;
+            }
+
+        }
+
+        // MENU 7: Hapus Mahasiswa
+        else if (pilih == 7) {
+
+            cout << "Masukkan NIM mahasiswa: ";
+            cin >> nim;
+
+            deleteMahasiswa(L, nim);
+
+        }
+
+        // MENU 8: Traversal Preorder
+        else if (pilih == 8) {
+
+            cout << "===== TRAVERSAL PREORDER =====" << endl;
+
+            if (root == nullptr) {
+                cout << "BST masih kosong." << endl;
+            } else {
+                preorderBST(root);
+            }
+
+        }
+
+        // MENU 9: Traversal Postorder
+        else if (pilih == 9) {
+
+            cout << "===== TRAVERSAL POSTORDER =====" << endl;
+
+            if (root == nullptr) {
+                cout << "BST masih kosong." << endl;
+            } else {
+                postorderBST(root);
+            }
+
+        }
+
+        // MENU 10: Traversal Inorder
+        else if (pilih == 10) {
+
+            cout << "===== TRAVERSAL INORDER =====" << endl;
+
+            if (root == nullptr) {
+                cout << "BST masih kosong." << endl;
+            } else {
+                inorderBST(root);
+            }
+
+        }
+
+        // MENU 0: Keluar
+        else if (pilih == 0) {
+
+            cout << "Terima kasih telah mencoba!\nSemoga sukses semuanya!\n\n";
+            cout << "+-----------------------------------------+" << endl;
+            cout << "|              Created By                 |" << endl;
+            cout << "| Kayla Sabrina Rayghita                  |" << endl;
+            cout << "| NIM : 103012500085                      |" << endl;
+            cout << "| Mirza Zulfahli Amin                     |" << endl;
+            cout << "| NIM : 103012500093                      |" << endl;
+            cout << "| Mutiara Putri Syifani                   |" << endl;
+            cout << "| NIM : 103012530051                      |" << endl;
+            cout << "|_________________________________________|" << endl;
+
+        }
+
+        else {
+
+            cout << "Pilihan tidak valid." << endl;
+        }
+
     }
 
     return 0;
 }
-
-/*
-            cout << "Terima kasih telah mencoba!\nSemoga sukses semuanya!\n\n";
-            cout << "+-----------------------------------------+" << endl;
-            cout << "|              Created By                 |" << endl;
-            cout << "|-----------------------------------------|" << endl;
-            cout << "| Kayla Sabrina Rayghita                  |" << endl;
-            cout << "| NIM : 103012500085                      |" << endl;
-            cout << "|                                         |" << endl;
-            cout << "| Mirza Zulfadhli Amin                    |" << endl;
-            cout << "| NIM : 103012500093                      |" << endl;
-            cout << "|                                         |" << endl;
-            cout << "| Mutiara Putri Syifani                   |" << endl;
-            cout << "| NIM : 103012530051                      |" << endl;
-            cout << "|_________________________________________|" << endl;
-*/

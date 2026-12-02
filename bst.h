@@ -4,17 +4,6 @@
 
 #include "mahasiswa.h"
 
-// Data mata kuliah
-struct MataKuliah {
-    string nama_mk;
-    string kode_mk;
-    string dosen_pengampu;
-    string kelas;
-    string ruang;
-    string jadwal;
-    int sks;
-};
-
 // Node BST
 struct ElmBST {
     MataKuliah info;

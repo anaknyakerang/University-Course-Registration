@@ -11,22 +11,25 @@ struct ElmMhs;
 struct ElmMataKuliah;
 struct ElmBST;
 
-typedef ElmMataKuliah *adrMatkul;
+typedef struct ElmMataKuliah *adrMatkul;
 typedef ElmMhs *adrMhs;
 typedef ElmBST *adrBST;
 
+//data mahasiswa
 struct infotypeMhs{
     string nim;
     string nama;
     string jurusan;
 };
+
+//node mahasiswa
 struct ElmMhs{
     infotypeMhs info;
-    ElmMhs next;
+    adrMhs next;
     adrMatkul firstMatkul;
 };
 
-/*
+//data mata kuliah
 struct MataKuliah{
     string nama_mk;
     string kode_mk; 
@@ -36,18 +39,20 @@ struct MataKuliah{
     string jadwal;
     int sks;
 };
-*/
 
+//node mata kuliah pada MLL
 struct ElmMataKuliah{
     string kode_mk;
     adrMatkul next;
     adrMatkul prev;
 };
 
+//list mahasiswa
 struct ListMahasiswa {
     adrMhs first;
 }; 
-//mahasiswa
+
+//function mahasiswa
 void createListMahasiswa(ListMahasiswa &L);
 adrMhs alokasiMahasiswa(string nim, string nama, string jurusan);
 void insertLastMahasiswa(ListMahasiswa &L, adrMhs P);
@@ -55,13 +60,14 @@ void showAllMahasiswa(ListMahasiswa L);
 adrMhs searchMahasiswa(ListMahasiswa L, string nim);
 void deleteMahasiswa(ListMahasiswa &L, string nim);
 
-//matkul 
+//function matkul 
 bool isEmptyMataKuliah(adrMhs p);
 adrMatkul addElmMatakuliah(string nama_mk, string kode_mk, string dosen_pengampu, string kelas, string ruang, string jadwal, int sks);
 void addMatkul(adrMhs p, adrMatkul q);
 int countSKS(adrMhs p);
-//adrMatkul searchMatkulByKode(adrMhs p,string kode_mk);
-//void showMatkul(adrMhs p);
+adrMatkul findMatkulByKode(adrMhs p,string kode_mk);
+void showMatkul(adrMhs p);
 void deleteMatkulByKode(adrMhs p, string kode_mk);
-void deleteMatkulByKode(adrMhs p, string kode_mk);
+void deleteMatkul(adrMhs p, string kode_mk);
+
 #endif
