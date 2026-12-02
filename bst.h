@@ -4,26 +4,33 @@
 
 #include "mahasiswa.h"
 
-// Pointer BST
-struct ElmBST;
-typedef ElmBST* adrBST;
+// Data mata kuliah
+struct MataKuliah {
+    string nama_mk;
+    string kode_mk;
+    string dosen_pengampu;
+    string kelas;
+    string ruang;
+    string jadwal;
+    int sks;
+};
 
-// Elemen BST
+// Node BST
 struct ElmBST {
-    infotypeMhs info;
+    MataKuliah info;
     adrBST left;
     adrBST right;
 };
 
-// Fungsi dasar BST
+// Fungsi BST
 adrBST createBST();
-adrBST alokasiBST(infotypeMhs data);
-adrBST insertBST(adrBST root, infotypeMhs data);
-adrBST searchBST(adrBST root, string nim);
+adrBST alokasiBST(MataKuliah data);
+adrBST insertBST(adrBST root, MataKuliah data);
+adrBST searchBST(adrBST root, string kode_mk);
 adrBST findMinBST(adrBST root);
-adrBST deleteBST(adrBST root, string nim);
+adrBST deleteBST(adrBST root, string kode_mk);
 
-// Traversal BST
+// Traversal
 void inorderBST(adrBST root);
 void preorderBST(adrBST root);
 void postorderBST(adrBST root);
