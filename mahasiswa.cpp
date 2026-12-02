@@ -125,6 +125,7 @@ int countSKS(adrMhs p){
     return totalSKS;
 }
 
+/*
 adrMatkul findMatkulByKode(adrMhs p,string kode_mk){
     p = p->firstMatkul;
     while (p != NULL) {
@@ -158,6 +159,7 @@ void ShowMatkul(adrMhs p){
         }
     }
 }
+*/
 
 void deleteMatkulByKode(adrMhs p, string kode_mk){
     
