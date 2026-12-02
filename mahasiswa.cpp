@@ -85,12 +85,16 @@ void deleteMahasiswa(ListMahasiswa &L, string nim){
     delete target;
     cout << "Data mahasiswa berhasil dihapus." << endl;
 }
+
 //================================
-//mata kuliah terkeren
+//mata kuliah
 //================================
+
 bool isEmptyMataKuliah(adrMhs p){
     return (p->firstMatkul == nullptr);
 }
+
+// tambah matakuliah
 adrMatkul addElmMatakuliah(string nama_mk, string kode_mk, string dosen_pengampu, string kelas, string ruang, string jadwal, int sks){
     adrMatkul p = new ElmMataKuliah;
     p->info.nama_mk = nama_mk;
@@ -124,6 +128,7 @@ void addMatkul(adrMhs &p, adrMatkul q){
     }
 }
 
+// menhitung sks
 int countSKS(adrMhs p){
     int totalSKS = 0;
     adrMatkul temp = p->firstMatkul;
@@ -134,7 +139,7 @@ int countSKS(adrMhs p){
     return totalSKS;
 }
 
-
+// mencari matakuliah berdasarkan kode matkul
 adrMatkul findMatkulByKode(adrMhs p,string kode_mk){
     p = p->firstMatkul;
     while (p != NULL) {
