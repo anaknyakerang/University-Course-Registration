@@ -58,6 +58,7 @@ adrMhs alokasiMahasiswa(string nim, string nama, string jurusan);
 void insertLastMahasiswa(ListMahasiswa &L, adrMhs P);
 void showAllMahasiswa(ListMahasiswa L);
 adrMhs searchMahasiswa(ListMahasiswa L, string nim);
+bool isEmptyMahasiswa(ListMahasiswa L);
 void deleteMahasiswa(ListMahasiswa &L, string nim);
 
 //function matkul 

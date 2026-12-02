@@ -106,6 +106,12 @@ adrMatkul addElmMatakuliah(string nama_mk, string kode_mk, string dosen_pengampu
     p->info.sks = sks;
     return p;
 }
+
+// cek mahasiswa ada atau tidak
+bool isEmptyMahasiswa(ListMahasiswa L){
+    return L.first == nullptr;
+}
+
 void addMatkul(adrMhs &p, adrMatkul q){
     if(p->firstMatkul == NULL){
         p->firstMatkul = q;
