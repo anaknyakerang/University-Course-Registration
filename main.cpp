@@ -105,6 +105,7 @@ int main() {
         // MENU 4: Tambah Mata Kuliah
         else if (pilih == 4) {
 
+            cout << "========== TAMBAH MATA KULIAH ==========" << endl;
             cout << "Masukkan NIM mahasiswa: ";
             cin >> nim;
 
@@ -129,7 +130,8 @@ int main() {
                     );
 
                     if (addMatkul(p, q)) {
-                        cout << "Mata kuliah berhasil ditambahkan." << endl;
+                        showMatkulStatus("SUKSES", "Matkul " + hasil->info.nama_mk
+                                         + " berhasil ditambahkan.");
                     } else {
                         delete q;
                     }
@@ -175,7 +177,8 @@ int main() {
 
                     if (addMatkul(p, q)) {
                         root = insertBST(root, data);
-                        cout << "Mata kuliah berhasil ditambahkan." << endl;
+                        showMatkulStatus("SUKSES", "Matkul " + nama_mk
+                                         + " berhasil ditambahkan.");
                     } else {
                         delete q;
                     }
@@ -183,7 +186,8 @@ int main() {
 
             } else {
 
-                cout << "Mahasiswa tidak ditemukan." << endl;
+                showMatkulStatus("ERROR", "Mahasiswa dengan NIM " + nim
+                                 + " tidak ditemukan.");
             }
 
         }
@@ -191,6 +195,7 @@ int main() {
         // MENU 5: Hapus Mata Kuliah
         else if (pilih == 5) {
 
+            cout << "========== HAPUS MATA KULIAH ==========" << endl;
             cout << "Masukkan NIM mahasiswa: ";
             cin >> nim;
 
@@ -205,7 +210,8 @@ int main() {
 
             } else {
 
-                cout << "Mahasiswa tidak ditemukan." << endl;
+                showMatkulStatus("ERROR", "Mahasiswa dengan NIM " + nim
+                                 + " tidak ditemukan.");
             }
 
         }
@@ -213,6 +219,7 @@ int main() {
         // MENU 6: Tampilkan Mata Kuliah Mahasiswa
         else if (pilih == 6) {
 
+            cout << "========== DAFTAR MATA KULIAH ==========" << endl;
             cout << "Masukkan NIM mahasiswa: ";
             cin >> nim;
 
@@ -224,7 +231,8 @@ int main() {
 
             } else {
 
-                cout << "Mahasiswa tidak ditemukan." << endl;
+                showMatkulStatus("ERROR", "Mahasiswa dengan NIM " + nim
+                                 + " tidak ditemukan.");
             }
 
         }
@@ -245,7 +253,7 @@ int main() {
             cout << "===== TRAVERSAL PREORDER =====" << endl;
 
             if (root == nullptr) {
-                cout << "BST masih kosong." << endl;
+                showMatkulStatus("PERINGATAN", "Belum ada data mata kuliah.");
             } else {
                 preorderBST(root);
             }
@@ -258,7 +266,7 @@ int main() {
             cout << "===== TRAVERSAL POSTORDER =====" << endl;
 
             if (root == nullptr) {
-                cout << "BST masih kosong." << endl;
+                showMatkulStatus("PERINGATAN", "Belum ada data mata kuliah.");
             } else {
                 postorderBST(root);
             }
@@ -271,7 +279,7 @@ int main() {
             cout << "===== TRAVERSAL INORDER =====" << endl;
 
             if (root == nullptr) {
-                cout << "BST masih kosong." << endl;
+                showMatkulStatus("PERINGATAN", "Belum ada data mata kuliah.");
             } else {
                 inorderBST(root);
             }
