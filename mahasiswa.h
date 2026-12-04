@@ -1,4 +1,4 @@
-#ifdef HEADER_H_INCLUDED
+#ifndef HEADER_H_INCLUDED
 #define HEADER_H_INCLUDED
 #include <string>
 
@@ -42,7 +42,7 @@ struct MataKuliah{
 
 //node mata kuliah pada MLL
 struct ElmMataKuliah{
-    string kode_mk;
+    MataKuliah info;
     adrMatkul next;
     adrMatkul prev;
 };
@@ -64,11 +64,11 @@ void deleteMahasiswa(ListMahasiswa &L, string nim);
 //function matkul 
 bool isEmptyMataKuliah(adrMhs p);
 adrMatkul addElmMatakuliah(string nama_mk, string kode_mk, string dosen_pengampu, string kelas, string ruang, string jadwal, int sks);
-void addMatkul(adrMhs p, adrMatkul q);
+bool addMatkul(adrMhs p, adrMatkul q);
 int countSKS(adrMhs p);
 adrMatkul findMatkulByKode(adrMhs p,string kode_mk);
 void showMatkul(adrMhs p);
 void deleteMatkulByKode(adrMhs p, string kode_mk);
-void deleteMatkul(adrMhs p, string kode_mk);
+void deleteAllMatkul(adrMhs p);
 
 #endif

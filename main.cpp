@@ -112,15 +112,31 @@ int main() {
 
             if (p != nullptr) {
 
-                cout << "Masukkan Nama Mata Kuliah: ";
-                cin >> nama_mk;
-
                 cout << "Masukkan Kode Mata Kuliah: ";
                 cin >> kode_mk;
 
                 hasil = searchBST(root, kode_mk);
 
-                if (hasil == nullptr) {
+                if (hasil != nullptr) {
+                    q = addElmMatakuliah(
+                        hasil->info.nama_mk,
+                        hasil->info.kode_mk,
+                        hasil->info.dosen_pengampu,
+                        hasil->info.kelas,
+                        hasil->info.ruang,
+                        hasil->info.jadwal,
+                        hasil->info.sks
+                    );
+
+                    if (addMatkul(p, q)) {
+                        cout << "Mata kuliah berhasil ditambahkan." << endl;
+                    } else {
+                        delete q;
+                    }
+
+                } else {
+                    cout << "Masukkan Nama Mata Kuliah: ";
+                    cin >> nama_mk;
 
                     cout << "Masukkan Dosen Pengampu: ";
                     cin >> dosen_pengampu;
@@ -147,8 +163,6 @@ int main() {
                     data.jadwal = jadwal;
                     data.sks = sks;
 
-                    root = insertBST(root, data);
-
                     q = addElmMatakuliah(
                         nama_mk,
                         kode_mk,
@@ -159,13 +173,12 @@ int main() {
                         sks
                     );
 
-                    addMatkul(p, q);
-
-                    cout << "Mata kuliah berhasil ditambahkan." << endl;
-
-                } else {
-
-                    cout << "Kode mata kuliah sudah terdaftar." << endl;
+                    if (addMatkul(p, q)) {
+                        root = insertBST(root, data);
+                        cout << "Mata kuliah berhasil ditambahkan." << endl;
+                    } else {
+                        delete q;
+                    }
                 }
 
             } else {

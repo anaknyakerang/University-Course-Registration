@@ -91,10 +91,10 @@ void deleteMahasiswa(ListMahasiswa &L, string nim){
 //================================
 
 bool isEmptyMataKuliah(adrMhs p){
-    return (p->firstMatkul == nullptr);
+    return p == nullptr || p->firstMatkul == nullptr;
 }
 
-// tambah matakuliah
+// Membuat node mata kuliah
 adrMatkul addElmMatakuliah(string nama_mk, string kode_mk, string dosen_pengampu, string kelas, string ruang, string jadwal, int sks){
     adrMatkul p = new ElmMataKuliah;
     p->info.nama_mk = nama_mk;
@@ -104,39 +104,54 @@ adrMatkul addElmMatakuliah(string nama_mk, string kode_mk, string dosen_pengampu
     p->info.ruang = ruang;
     p->info.jadwal = jadwal;
     p->info.sks = sks;
+    p->next = nullptr;
+    p->prev = nullptr;
     return p;
 }
 
-// cek mahasiswa ada atau tidak
 bool isEmptyMahasiswa(ListMahasiswa L){
     return L.first == nullptr;
 }
 
-void addMatkul(adrMhs &p, adrMatkul q){
-    if(p->firstMatkul == NULL){
-        p->firstMatkul = q;
-    }else{
-        if(findMatkulByKode(p,q->info.kode_mk) != NULL){
-            cout << "Mata kuliah dengan kode " << q->info.kode_mk << " sudah ada cik." << endl;
-            return;
-
-        }
-        if(countSKS(p) + q->info.sks > 24){
-            cout << "Total SKS melebihi batas maksimal 24 SKS." << endl;
-            return;
-        }
-        adrMatkul temp = p->firstMatkul;
-        while(temp->next != NULL){
-            temp = temp->next;
-        }
-        temp->next = q;
-        q->prev = temp;
+bool addMatkul(adrMhs p, adrMatkul q){
+    if (p == nullptr || q == nullptr) {
+        return false;
     }
+    if (findMatkulByKode(p, q->info.kode_mk) != nullptr) {
+        cout << "Mata kuliah dengan kode " << q->info.kode_mk
+             << " sudah diambil mahasiswa ini." << endl;
+        return false;
+    }
+    if (q->info.sks <= 0) {
+        cout << "Jumlah SKS harus lebih dari 0." << endl;
+        return false;
+    }
+    if (countSKS(p) + q->info.sks > 24) {
+        cout << "Total SKS melebihi batas maksimal 24 SKS." << endl;
+        return false;
+    }
+
+    q->next = nullptr;
+    q->prev = nullptr;
+    if (p->firstMatkul == nullptr) {
+        p->firstMatkul = q;
+    } else {
+        adrMatkul last = p->firstMatkul;
+        while (last->next != nullptr) {
+            last = last->next;
+        }
+        last->next = q;
+        q->prev = last;
+    }
+    return true;
 }
 
-// menhitung sks
+// Menghitung total SKS mata kuliah yang diambil
 int countSKS(adrMhs p){
     int totalSKS = 0;
+    if (p == nullptr) {
+        return totalSKS;
+    }
     adrMatkul temp = p->firstMatkul;
     while(temp != NULL){
         totalSKS += temp->info.sks;
@@ -147,17 +162,20 @@ int countSKS(adrMhs p){
 
 // mencari matakuliah berdasarkan kode matkul
 adrMatkul findMatkulByKode(adrMhs p,string kode_mk){
-    p = p->firstMatkul;
-    while (p != NULL) {
-        if (p->info.kode_mk == kode_mk) {
-            return p;
-        }
-        p = p->next;
+    if (p == nullptr) {
+        return nullptr;
     }
-    return NULL;
+    adrMatkul current = p->firstMatkul;
+    while (current != nullptr) {
+        if (current->info.kode_mk == kode_mk) {
+            return current;
+        }
+        current = current->next;
+    }
+    return nullptr;
 }
 
-void ShowMatkul(adrMhs p){
+void showMatkul(adrMhs p){
     if(p == nullptr){
         cout << "Mahasiswa tidak ditemukan." << endl;
     }else if (p->firstMatkul == nullptr){
@@ -182,11 +200,36 @@ void ShowMatkul(adrMhs p){
 
 
 void deleteMatkulByKode(adrMhs p, string kode_mk){
-    
+    if (p == nullptr) {
+        cout << "Mahasiswa tidak ditemukan." << endl;
+        return;
+    }
+
+    adrMatkul target = findMatkulByKode(p, kode_mk);
+    if (target == nullptr) {
+        cout << "Mata kuliah dengan kode " << kode_mk
+             << " tidak ditemukan pada mahasiswa ini." << endl;
+        return;
+    }
+
+    if (target->prev != nullptr) {
+        target->prev->next = target->next;
+    } else {
+        p->firstMatkul = target->next;
+    }
+    if (target->next != nullptr) {
+        target->next->prev = target->prev;
+    }
+
+    delete target;
+    cout << "Mata kuliah berhasil dihapus dari mahasiswa." << endl;
 }
 
 
 void deleteAllMatkul(adrMhs p){
+    if (p == nullptr) {
+        return;
+    }
     adrMatkul temp = p->firstMatkul;
     while(temp != nullptr){
         adrMatkul toDelete = temp;
