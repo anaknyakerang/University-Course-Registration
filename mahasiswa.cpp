@@ -90,6 +90,15 @@ void deleteMahasiswa(ListMahasiswa &L, string nim){
 //mata kuliah
 //================================
 
+void showMatkulStatus(const string &jenis, const string &pesan){
+    const string label = "[" + jenis + "] ";
+    const string border(label.length() + pesan.length() + 2, '-');
+
+    cout << "+" << border << "+" << endl;
+    cout << "| " << label << pesan << " |" << endl;
+    cout << "+" << border << "+" << endl;
+}
+
 bool isEmptyMataKuliah(adrMhs p){
     return p == nullptr || p->firstMatkul == nullptr;
 }
@@ -118,16 +127,16 @@ bool addMatkul(adrMhs p, adrMatkul q){
         return false;
     }
     if (findMatkulByKode(p, q->info.kode_mk) != nullptr) {
-        cout << "Mata kuliah dengan kode " << q->info.kode_mk
-             << " sudah diambil mahasiswa ini." << endl;
+        showMatkulStatus("PERINGATAN", "Kode " + q->info.kode_mk
+                         + " sudah diambil mahasiswa ini.");
         return false;
     }
     if (q->info.sks <= 0) {
-        cout << "Jumlah SKS harus lebih dari 0." << endl;
+        showMatkulStatus("PERINGATAN", "Jumlah SKS harus lebih dari 0.");
         return false;
     }
     if (countSKS(p) + q->info.sks > 24) {
-        cout << "Total SKS melebihi batas maksimal 24 SKS." << endl;
+        showMatkulStatus("PERINGATAN", "Total SKS melebihi batas maksimal 24 SKS.");
         return false;
     }
 
@@ -177,38 +186,41 @@ adrMatkul findMatkulByKode(adrMhs p,string kode_mk){
 
 void showMatkul(adrMhs p){
     if(p == nullptr){
-        cout << "Mahasiswa tidak ditemukan." << endl;
+        showMatkulStatus("ERROR", "Data mahasiswa tidak ditemukan.");
     }else if (p->firstMatkul == nullptr){
-        cout << "Tidak ada mata kuliah yang diambil." << endl;
+        showMatkulStatus("PERINGATAN", "Mahasiswa belum mengambil mata kuliah.");
     }else{
         adrMatkul temp = p->firstMatkul;
+        int nomor = 1;
 
+        cout << "\n========== MATA KULIAH YANG DIAMBIL ==========" << endl;
         while(temp != nullptr){
-            cout << "Nama Mata Kuliah: " << temp->info.nama_mk << endl;
-            cout << "Kode Mata Kuliah: " << temp->info.kode_mk << endl;
-            cout << "Dosen Pengampu: " << temp->info.dosen_pengampu << endl;
-            cout << "Kelas: " << temp->info.kelas << endl;
-            cout << "Ruang: " << temp->info.ruang << endl;
-            cout << "Jadwal: " << temp->info.jadwal << endl;
-            cout << "SKS: " << temp->info.sks << endl;
-            cout << endl;
+            cout << "\n[" << nomor++ << "] " << temp->info.nama_mk
+                 << " (" << temp->info.kode_mk << ")" << endl;
+            cout << "    Dosen  : " << temp->info.dosen_pengampu << endl;
+            cout << "    Kelas  : " << temp->info.kelas << endl;
+            cout << "    Ruang  : " << temp->info.ruang << endl;
+            cout << "    Jadwal : " << temp->info.jadwal << endl;
+            cout << "    SKS    : " << temp->info.sks << endl;
             
             temp = temp->next;
         }
+        cout << "\nTotal SKS: " << countSKS(p) << endl;
+        cout << "==============================================" << endl;
     }
 }
 
 
 void deleteMatkulByKode(adrMhs p, string kode_mk){
     if (p == nullptr) {
-        cout << "Mahasiswa tidak ditemukan." << endl;
+        showMatkulStatus("ERROR", "Data mahasiswa tidak ditemukan.");
         return;
     }
 
     adrMatkul target = findMatkulByKode(p, kode_mk);
     if (target == nullptr) {
-        cout << "Mata kuliah dengan kode " << kode_mk
-             << " tidak ditemukan pada mahasiswa ini." << endl;
+        showMatkulStatus("PERINGATAN", "Kode " + kode_mk
+                         + " tidak ditemukan pada daftar matkul mahasiswa.");
         return;
     }
 
@@ -222,7 +234,8 @@ void deleteMatkulByKode(adrMhs p, string kode_mk){
     }
 
     delete target;
-    cout << "Mata kuliah berhasil dihapus dari mahasiswa." << endl;
+    showMatkulStatus("SUKSES", "Matkul dengan kode " + kode_mk
+                     + " berhasil dihapus dari mahasiswa.");
 }
 
 

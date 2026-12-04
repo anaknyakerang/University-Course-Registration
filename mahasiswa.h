@@ -62,6 +62,7 @@ bool isEmptyMahasiswa(ListMahasiswa L);
 void deleteMahasiswa(ListMahasiswa &L, string nim);
 
 //function matkul 
+void showMatkulStatus(const string &jenis, const string &pesan);
 bool isEmptyMataKuliah(adrMhs p);
 adrMatkul addElmMatakuliah(string nama_mk, string kode_mk, string dosen_pengampu, string kelas, string ruang, string jadwal, int sks);
 bool addMatkul(adrMhs p, adrMatkul q);
