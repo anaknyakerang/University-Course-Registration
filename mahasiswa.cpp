@@ -1,7 +1,7 @@
 #include "mahasiswa.h"
 
 // ========================================
-// DATA MAHASISWA
+// DATA MAHASISWA                   
 // ========================================
 
 // Membuat list mahasiswa dalam kondisi kosong
