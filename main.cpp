@@ -297,7 +297,7 @@ int main() {
             cout << "|              Created By                 |" << endl;
             cout << "| Kayla Sabrina Rayghita                  |" << endl;
             cout << "| NIM : 103012500085                      |" << endl;
-            cout << "| Mirza Zulfadhli Amin                     |" << endl;
+            cout << "| Mirza Zulfadhli Amin                    |" << endl;
             cout << "| NIM : 103012500093                      |" << endl;
             cout << "| Mutiara Putri Syifani                   |" << endl;
             cout << "| NIM : 103012530051                      |" << endl;
