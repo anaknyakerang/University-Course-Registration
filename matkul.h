@@ -1,14 +1,15 @@
 #ifndef MATAKULIAH_H_INCLUDED
 #define MATAKULIAH_H_INCLUDED
-
+#include "mahasiswa.h"
 #include <string>
 #include <iostream>
 
 using namespace std;
 
 // Deklarasi
+struct ElmMhs;
+typedef ElmMhs *adrMhs;
 struct ElmMataKuliah;
-
 typedef ElmMataKuliah *adrMatkul;
 
 // Data mata kuliah
