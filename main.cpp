@@ -1,7 +1,7 @@
 
 #include "mahasiswa.h"
 #include "bst.h"
-
+#include "dummy.cpp"
 #include <iostream>
 #include <string>
 
@@ -9,8 +9,13 @@ using namespace std;
 
 int main() {
 
-    ListMahasiswa L;
-    adrBST root;
+   ListMahasiswa L;
+   createListMahasiswa(L);
+   isiDataDummyMahasiswa(L);
+
+   adrBST root = createBST();
+   isiDataDummyBST(root);
+   inorderBST(root);
 
     int pilih = -1;
     string nim, nama, jurusan;
@@ -294,7 +299,7 @@ int main() {
             cout << "|              Created By                 |" << endl;
             cout << "| Kayla Sabrina Rayghita                  |" << endl;
             cout << "| NIM : 103012500085                      |" << endl;
-            cout << "| Mirza Zulfahli Amin                     |" << endl;
+            cout << "| Mirza Zulfadhli Amin                     |" << endl;
             cout << "| NIM : 103012500093                      |" << endl;
             cout << "| Mutiara Putri Syifani                   |" << endl;
             cout << "| NIM : 103012530051                      |" << endl;
