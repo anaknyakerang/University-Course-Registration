@@ -8,8 +8,10 @@ using namespace std;
 
 // Deklarasi
 struct ElmMataKuliah;
+struct ElmMhs;
 
 typedef ElmMataKuliah *adrMatkul;
+typedef ElmMhs *adrMhs;
 
 // Data mata kuliah
 struct MataKuliah {

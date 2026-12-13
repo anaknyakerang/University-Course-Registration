@@ -28,9 +28,6 @@ int main() {
     adrMatkul q;
     adrBST hasil;
 
-    createListMahasiswa(L);
-    root = createBST();
-
     while (pilih != 0) {
 
         cout << "\n========================================\n";
