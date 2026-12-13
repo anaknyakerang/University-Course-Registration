@@ -2,6 +2,7 @@
 #include "mahasiswa.h"
 #include "bst.h"
 #include "dummy.cpp"
+#include "matkul.h"
 #include <iostream>
 #include <string>
 
@@ -26,9 +27,6 @@ int main() {
     adrMhs p;
     adrMatkul q;
     adrBST hasil;
-
-    createListMahasiswa(L);
-    root = createBST();
 
     while (pilih != 0) {
 

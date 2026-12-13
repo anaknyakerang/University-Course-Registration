@@ -4,6 +4,10 @@
 
 #include "mahasiswa.h"
 
+// Deklarasi pointer BST
+struct ElmBST;
+typedef ElmBST *adrBST;
+
 // Node BST
 struct ElmBST {
     MataKuliah info;
