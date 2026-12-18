@@ -273,14 +273,18 @@ int main(){
         }
         // MENU 0: Keluar
         else if (pilih == 0) {
-            printHeader("TERIMA KASIH");
-            cout << "Semoga sukses selalu!" << endl;
-            printLine('=', 72);
-            cout << "| " << setw(68) << left << "Created By" << " |" << endl;
-            cout << "| " << setw(68) << left << "Kayla Sabrina Rayghita (103012500085)" << " |" << endl;
-            cout << "| " << setw(68) << left << "Mirza Zulfadhli Amin (103012500093)" << " |" << endl;
-            cout << "| " << setw(68) << left << "Mutiara Putri Syifani (103012530051)" << " |" << endl;
-            printLine('=', 72);
+
+            cout << "Terima kasih telah mencoba!\nSemoga sukses semuanya!\n\n";
+            cout << "+-----------------------------------------+" << endl;
+            cout << "|              Created By                 |" << endl;
+            cout << "| Kayla Sabrina Rayghita                  |" << endl;
+            cout << "| NIM : 103012500085                      |" << endl;
+            cout << "| Mirza Zulfadhli Amin                    |" << endl;
+            cout << "| NIM : 103012500093                      |" << endl;
+            cout << "| Mutiara Putri Syifani                   |" << endl;
+            cout << "| NIM : 103012530051                      |" << endl;
+            cout << "|_________________________________________|" << endl;
+
         }
         else {
             showMatkulStatus("ERROR", "Pilihan tidak valid.");

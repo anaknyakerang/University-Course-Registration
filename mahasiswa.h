@@ -9,7 +9,6 @@ using namespace std;
 
 // Deklarasi
 struct ElmMhs;
-
 typedef ElmMhs *adrMhs;
 
 // Data mahasiswa

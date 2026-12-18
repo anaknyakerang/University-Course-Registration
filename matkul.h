@@ -1,6 +1,6 @@
 #ifndef MATAKULIAH_H_INCLUDED
 #define MATAKULIAH_H_INCLUDED
-
+#include "mahasiswa.h"
 #include <string>
 #include <iostream>
 #include <iomanip>
@@ -8,8 +8,8 @@
 using namespace std;
 
 // Deklarasi
-struct ElmMataKuliah;
 struct ElmMhs;
+typedef ElmMhs *adrMhs;
 
 typedef ElmMataKuliah *adrMatkul;
 typedef ElmMhs *adrMhs;
