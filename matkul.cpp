@@ -5,6 +5,10 @@
 //================================
 
 void showMatkulStatus(const string &jenis, const string &pesan){
+    /*
+    I.S : jenis dan pesan menjadi parameter.
+    F.S : menampilkan pesan sessuai jenis status yang diberikan, seperti berhasil, peringatan, atau eror.
+    */
     const string label = "[" + jenis + "] ";
     const string border(label.length() + pesan.length() + 2, '-');
 
@@ -14,11 +18,19 @@ void showMatkulStatus(const string &jenis, const string &pesan){
 }
 
 bool isEmptyMataKuliah(adrMhs p){
+    /*
+    I.S : alamat mahasiswa terdefinisi dan bisa bernilai NILL. 
+    F.S : mengembalikan true jika tidak memiliki mata kuliah atau mengembalikan false jika memiliki mata kuliah.
+    */
     return p == nullptr || p->firstMatkul == nullptr;
 }
 
 // Membuat node mata kuliah
 adrMatkul addElmMatakuliah(string nama_mk, string kode_mk, string dosen_pengampu, string kelas, string ruang, string jadwal, int sks){
+    /*
+    I.S : terdefinisi data mata kuliah, seperti nama_mk, kode_mk, dosen_pengampu, kelas, ruang, jadwal, serta sks.  
+    F.S : node mata kuliah baru berhasil dibuat dan diisi dengan data yang diberikan. pointer next dan prev bernilai NIL.
+    */
     adrMatkul p = new ElmMataKuliah;
     p->info.nama_mk = nama_mk;
     p->info.kode_mk = kode_mk;
@@ -33,10 +45,19 @@ adrMatkul addElmMatakuliah(string nama_mk, string kode_mk, string dosen_pengampu
 }
 
 bool isEmptyMahasiswa(ListMahasiswa L){
+    /*
+    I.S : terdefinisi list mahasiswa. 
+    F.S : mengembalikan nilai true jika list kosong dan false jika list memiliki data.
+    */
     return L.first == nullptr;
 }
 
 bool addMatkul(adrMhs p, adrMatkul q){
+    /*
+    I.S : alamat mahasiswa dan alamat mata kuliah terdefinisi.
+    F.S : jika semua persyaratan terpenuhi, mata kuliah berhasil ditambahkan ke daftar mahasiswa 
+    maka mengembalikan true. jika tidak memenuhi persyaratan, mata kuliah tidak ditambahkan dan mengembalikan false.
+    */
     if (p == nullptr || q == nullptr) {
         return false;
     }
@@ -71,6 +92,11 @@ bool addMatkul(adrMhs p, adrMatkul q){
 
 // Menghitung total SKS mata kuliah yang diambil
 int countSKS(adrMhs p){
+    /*
+    I.S : alamat mahasiswa terdefinisi.
+    F.S : menghitung dan mengembalikan total sks dari seluruh mata kuliah yang diambil mahasiswa.
+    jika belum ada mata kuliah, maka mengembalikan 0.
+    */
     int totalSKS = 0;
     if (p == nullptr) {
         return totalSKS;
@@ -85,6 +111,11 @@ int countSKS(adrMhs p){
 
 // mencari matakuliah berdasarkan kode matkul
 adrMatkul findMatkulByKode(adrMhs p,string kode_mk){
+    /*
+    I.S : alat mahasiswa dan kode_mk terdefinisi.
+    F.S : mengembalikan alamat mata kuliah jika kode matkul ditemukan. jika tidak ditemukan, 
+    akan mengembalikan nilai NIL.
+    */
     if (p == nullptr) {
         return nullptr;
     }
@@ -99,6 +130,12 @@ adrMatkul findMatkulByKode(adrMhs p,string kode_mk){
 }
 
 void showMatkul(adrMhs p){
+    /*
+    I.S : alamat mahasiswa terdefinisi.
+    F.S : menampilkan semua mata kuliah yang diambil oleh mahasiswa beserta total sks nya.
+    jika mahasiswa belum mengambil mata kuliah, akan menampilkan pesan jika mahasiswa belum mengambil mata kuliah.
+    dan jika mahasiswa tidak ditemukan, akan menampilkan pesan error.
+    */
     if(p == nullptr){
         showMatkulStatus("ERROR", "Data mahasiswa tidak ditemukan.");
     }else if (p->firstMatkul == nullptr){
@@ -126,6 +163,11 @@ void showMatkul(adrMhs p){
 
 
 void deleteMatkulByKode(adrMhs p, string kode_mk){
+    /*
+    I.S : alamat mahasiswa dan kode_mk terdefinisi.
+    F.S : jika mata kuliah ditemukan, data mata kuliah berhasil dihapus dari daftar mahasiswa. 
+    jika tidak ditemukan, daftar mata kuliah tidak berubah.
+    */
     if (p == nullptr) {
         showMatkulStatus("ERROR", "Data mahasiswa tidak ditemukan.");
         return;
@@ -154,6 +196,10 @@ void deleteMatkulByKode(adrMhs p, string kode_mk){
 
 
 void deleteAllMatkul(adrMhs p){
+    /*
+    I.S : alamat mahasiswa terdefinisi.
+    F.S : seluruh mata kuliah milik mahasiswa berhasil dihapus dan pointer firstMatkul kembali menjadi NILL.
+    */
     if (p == nullptr) {
         return;
     }
