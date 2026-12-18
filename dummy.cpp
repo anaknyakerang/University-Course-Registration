@@ -71,6 +71,8 @@ static const int JML_MHS = sizeof(DATA_MHS) / sizeof(DATA_MHS[0]);
 // Mengisi list mahasiswa beserta mata kuliahnya (MLL)
 // ==========================================================
 void isiDataDummyMahasiswa(ListMahasiswa &L){
+// I.S.: List mahasiswa sudah dideklarasikan dan data dummy tersedia.
+// F.S.: Seluruh data mahasiswa beserta mata kuliah sesuai KRS berhasil dimasukkan ke dalam list.
     for (int i = 0; i < JML_MHS; i++) {
         const DummyMhs &d = DATA_MHS[i];
 
@@ -93,6 +95,8 @@ void isiDataDummyMahasiswa(ListMahasiswa &L){
 // Urutan insert sengaja diacak agar tree tidak miring
 // ==========================================================
 void isiDataDummyBST(adrBST &root){
+// I.S.: BST root sudah dideklarasikan dan data katalog mata kuliah tersedia.
+// F.S.: Seluruh data katalog mata kuliah berhasil dimasukkan ke dalam BST berdasarkan kode_mk.
     const int urutan[] = {9, 3, 15, 1, 6, 12, 18, 0, 2, 4, 7, 10, 13, 16, 19, 5, 8, 11, 14, 17};
     for (int i = 0; i < JML_KATALOG; i++) {
         const KatalogMK &k = KATALOG[urutan[i]];
