@@ -9,8 +9,9 @@ using namespace std;
 // Deklarasi
 struct ElmMhs;
 typedef ElmMhs *adrMhs;
-struct ElmMataKuliah;
+
 typedef ElmMataKuliah *adrMatkul;
+typedef ElmMhs *adrMhs;
 
 // Data mata kuliah
 struct MataKuliah {
